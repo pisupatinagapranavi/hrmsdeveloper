@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>No Payslip Found</title>
+</head>
+<body>
+    <h2>{{ message }}</h2>
+    <p>Employee: {{ employee.get_full_name }}</p>
+    <a href="{% url 'generate_payslip_view' %}">Back to selection</a>
+</body>
+</html>

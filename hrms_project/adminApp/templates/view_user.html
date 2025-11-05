@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    body {
+  background: #f5f7fa;
+    #overflow: hidden; /* Prevent full-page scroll */
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.back-btn {
+  background-color: #0d6efd;
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-bottom: 40px;
+}
+
+.container {
+  padding-bottom: 40px; /* Adds visible space at bottom */
+}
+
+.back-btn:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <h2 class="mb-4 text-center">Employee Details</h2>
+
+  <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <h3><div class="card-header bg-primary text-white text-center fw-semibold">
+  Profile Information
+</div></h3>
+
+    <div class="card-body">
+      <dl class="row">
+        <dt class="col-sm-4">Username:</dt>
+        <dd class="col-sm-8">{{ user.username }}</dd>
+
+        <dt class="col-sm-4">Name:</dt>
+        <dd class="col-sm-8">{{ user.name|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Email:</dt>
+        <dd class="col-sm-8">{{ user.email|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Mobile:</dt>
+        <dd class="col-sm-8">{{ user.mobile_no|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Designation:</dt>
+        <dd class="col-sm-8">{{ user.designation|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Location:</dt>
+        <dd class="col-sm-8">{{ user.location|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Salary:</dt>
+        <dd class="col-sm-8">
+          {% if user.salary %}₹{{ user.salary }}{% else %}—{% endif %}
+        </dd>
+
+        <dt class="col-sm-4">PAN No:</dt>
+        <dd class="col-sm-8">{{ user.pan_no|default:"—" }}</dd>
+
+        <dt class="col-sm-4">Date of Joining:</dt>
+        <dd class="col-sm-8">
+          {% if user.date_of_joining %}
+            {{ user.date_of_joining|date:"F j, Y" }}    
+          {% else %}
+            — 
+          {% endif %} 
+        </dd>
+
+        <dt class="col-sm-4">Status:</dt>
+        <dd class="col-sm-8">
+          {% if user.is_active %}
+            <span class="badge bg-success">Active</span>
+          {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+          {% endif %}
+        </dd>
+
+        <dt class="col-sm-4">Date Joined:</dt>
+        <dd class="col-sm-8">{{ user.date_joined|date:"F j, Y" }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- ✅ Back Button -->
+  <div class="footer mt-4">
+    {% if request.user.role == "HR" %}
+      <a href="{% url 'HR_dashboard' %}" class="back-btn">← Back to HR Dashboard</a>
+    {% elif request.user.is_superuser %}
+      <a href="{% url 'superadmin_dashboard' %}" class="back-btn">← Back to Admin Dashboard</a>
+    {% else %}
+      <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

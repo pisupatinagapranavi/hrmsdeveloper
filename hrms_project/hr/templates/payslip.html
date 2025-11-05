@@ -1,0 +1,146 @@
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payslip</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#fff; padding:20px;}
+    .container {max-width:800px; margin:0 auto; border:1px solid #000; padding:10px;}
+    h2,h3,h4,p {margin:2px 0;}
+    table {width:100%; border-collapse:collapse; margin-top:10px;}
+    th, td {border:1px solid #000; padding:6px; text-align:left; font-size:14px;}
+    .header {text-align:center; margin-bottom:10px; position:relative;}
+    .logo {position:absolute; top:10px; left:0; width:119px; height:54px;}
+    .details {width:100%; margin:10px 0; font-size:14px;}
+    .details td {border:none;}
+    .right {text-align:right;}
+    .netpay {font-weight:bold; font-size:16px;}
+
+    /* Footer and Back button styling */
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 10px;
+      border-top: 1px solid #ccc;
+    }
+    .back-btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .back-btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+{% block content %}
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+  <a href="{% url 'home' %}">
+    <img src="{% static 'myapp/images/logoaptsol.png' %}" alt="Aptsol Global Logo" style="height: 30px; width: auto;">
+  </a>
+</div>
+      <h2>APTSOL GLOBAL TECH PRIVATE LIMITED</h2>
+      <p>1st Floor, Huda Techno Enclave, Imperial Square, Beside Medicover Hospital,<br>HITEC City, Hyderabad.</p>
+      <h3>Payslip for the month of <span>{{ month }}</span></h3>
+    </div>
+
+    <table class="details">
+      <tr>
+        <td>Employee Name : <strong>{{ employee.name }}</strong></td>
+        <td>Date of Joining : <strong>{{ employee.joining_date }}</strong></td>
+      </tr>
+      <tr>
+        <td>Employee ID : <strong>{{ employee.emp_id }}</strong></td>
+        <td>Paid Days : <strong>{{ paid_days }}</strong></td>
+      </tr>
+      <tr>
+        <td>Designation : <strong>{{ employee.designation }}</strong></td>
+        <td>LOP Days : <strong>{{ lop_days }}</strong></td>
+      </tr>
+      <tr>
+        <td>PAN Number : <strong>{{ employee.pan_no}}</strong></td>
+        <td>LOPR Days : <strong>{{ lopr_days }}</strong></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>Mode of Pay : <strong>{{ payment_mode }}</strong></td>
+      </tr>
+    </table>
+
+    <table>
+      <tr>
+        <th>Particulars</th>
+        <th>Per Month (INR)</th>
+        <th>Deductions</th>
+        <th>Per Month (INR)</th>
+      </tr>
+      <tr>
+        <td>Basic</td>
+        <td>{{ earnings.basic }}</td>
+        <td>Professional Tax</td>
+        <td>{{ deductions.professional_tax }}</td>
+      </tr>
+      <tr>
+        <td>HRA</td>
+        <td>{{ earnings.hra }}</td>
+        <td>EWF</td>
+        <td>{{ deductions.ewf }}</td>
+      </tr>
+      <tr>
+        <td>Travelling Allowance</td>
+        <td>{{ earnings.travelling_allowance }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Medical Allowance</td>
+        <td>{{ earnings.medical_allowance }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Special Allowances</td>
+        <td>{{ earnings.special_allowances }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>Gross Earnings</strong></td>
+        <td><strong>{{ gross_earnings }}</strong></td>
+        <td><strong>Gross Deductions</strong></td>
+        <td><strong>{{ gross_deductions }}</strong></td>
+      </tr>
+    </table>
+
+    <p class="netpay">Net Pay : ₹ {{ net_pay }}</p>
+    <p>In Words : {{ net_pay_in_words }}</p>
+
+    <table class="details">
+      <tr>
+        <td>Bank Name : <strong>{{ bank.name }}</strong></td>
+        <td>Bank Account : <strong>{{ bank.account }}</strong></td>
+      </tr>
+    </table>
+
+    <p style="font-size:12px; margin-top:20px;">This is a system-generated statement and does not require seal or signature.</p>
+  </div>
+
+  <div class="footer">
+  <a href="{% url 'generate_payslip_view' %}" class="back-btn">← Back</a>
+</div>
+{% endblock %}
+</body>
+</html>

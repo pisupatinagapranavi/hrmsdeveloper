@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+/* ===== Sidebar Styling ===== */
+#sidebarMenu {
+    background-color: #001f5b !important; /* Deep Blue background */
+    min-height: 100vh;
+}
+
+/* ===== Sidebar Links ===== */
+#sidebarMenu .nav-link {
+    color: #fff8dc !important; /* Cream text */
+    font-weight: 500;
+    margin: 8px 12px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: none !important;
+}
+
+/* ===== Hover & Focus ===== */
+#sidebarMenu .nav-link:hover,
+#sidebarMenu .nav-link:focus,
+#sidebarMenu .nav-link:active {
+    background: none !important;
+    color: #fff8dc !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ===== Logout Link ===== */
+#sidebarMenu .nav-link.text-danger {
+    color: #ff4d4d !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- ===== Side Navbar ===== -->
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <!-- My Profile -->
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="{% url 'my_profile' %}">
+                            <i class="fa fa-user me-2"></i> My Profile
+                        </a>
+                    </li> 
+                    <!-- My Requests -->
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="{% url 'my_request' %}">
+                            <i class="fa fa-list-alt me-2"></i> My Requests
+                        </a>
+                    </li>
+                    <!-- Logout -->
+                    <li class="nav-item mt-3">
+                        <a class="nav-link text-danger" href="{% url 'logout' %}">
+                            <i class="fa fa-sign-out-alt me-2"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- ===== Main Content ===== -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+    <h2 class="fw-bold text-black">Employee Portal </h2>
+</div>
+
+
+            <!-- Two Cards -->
+            <div class="row g-4 justify-content-center">
+                <!-- My Profile Card -->
+                <div class="col-md-5">
+                    <a href="{% url 'my_profile' %}" class="text-decoration-none">
+                        <div class="card shadow-lg border-0 text-center h-100 hover-effect">
+                            <div class="card-body py-5">
+                                <i class="fa fa-user-circle fa-4x text-primary mb-3"></i>
+                                <h4 class="fw-bold text-dark mb-2">My Profile</h4>
+                                <p class="text-muted">View or edit your personal details</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- My Requests Card -->
+                <div class="col-md-5">
+                    <a href="{% url 'my_request' %}" class="text-decoration-none">
+                        <div class="card shadow-lg border-0 text-center h-100 hover-effect">
+                            <div class="card-body py-5">
+                                <i class="fa fa-list-alt fa-4x text-success mb-3"></i>
+                                <h4 class="fw-bold text-dark mb-2">My Requests</h4>
+                                <p class="text-muted">Submit new requests or check status</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+<style>
+    /* Footer and Back button styling */
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 10px;
+      border-top: 1px solid #ccc;
+    }
+    .back-btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .back-btn:hover {
+      background-color: #0056b3;
+    }
+</style>
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary mb-0">
+            <i class="fa fa-user-circle me-2"></i> My Profile
+        </h2>
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">
+            <i class="fa fa-sign-out-alt me-1"></i> Logout
+        </a>
+    </div>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Profile Card -->
+    <div class="card border-0 shadow-lg">
+        <div class="card-header bg-primary text-white fw-semibold">
+            <i class="fa fa-id-badge me-2"></i> Personal Details
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <p><strong>Username:</strong> {{ user.username }}</p>
+                    <p><strong>Full Name:</strong> {{ user.name|default:"—" }}</p>
+                    <p><strong>Email:</strong> {{ user.email|default:"—" }}</p>
+                    <p><strong>Mobile:</strong> {{ user.mobile_no|default:"—" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Designation:</strong> {{ user.designation|default:"—" }}</p>
+                    <p><strong>Location:</strong> {{ user.location|default:"—" }}</p>
+                    <p><strong>Salary:</strong>
+                        {% if user.salary %}
+                            ₹{{ user.salary }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </p>
+                    <p><strong>Status:</strong>
+                        {% if user.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Button -->
+    {% comment %} <div class="text-center mt-4">
+        <a href="{% url 'edit_profile' %}" class="btn btn-primary shadow-sm">
+            <i class="fa fa-edit me-1"></i> Edit Profile
+        </a>
+    </div> {% endcomment %}
+
+</div>
+
+<!-- Footer Section with Centered Back Button -->
+<div class="footer text-center my-4">
+    <a href="{% url 'employee_dashboard' %}" 
+       class="btn btn-dark px-4 py-2 rounded-pill shadow-sm">
+        ← Back to Dashboard
+    </a>
+</div>
+{% endblock %}
+

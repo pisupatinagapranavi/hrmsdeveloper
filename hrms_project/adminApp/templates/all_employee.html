@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+/* ===== Page Layout ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* prevent scrolling */
+    background: #f5f7fa;
+}
+
+/* ===== Center Section ===== */
+.page-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* full viewport height */
+    box-sizing: border-box;
+    padding: 60px 60px 90px 60px; /* added bottom padding */
+    background: #f5f7fa;
+}
+
+/* ===== Table Card (unchanged style) ===== */
+.table-wrapper {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    padding: 20px;
+    width: 90%;
+    max-width: 1100px;
+    margin-bottom: 30px; /* gap between table card and button */
+}
+
+/* ===== Scrollable Table ===== */
+.table-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.table-wrapper thead th {
+    position: sticky;
+    top: 0;
+    background: #1e3c72;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    z-index: 3;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 12px 16px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-wrapper tbody tr:hover {
+    background: #f0f4ff;
+}
+
+.table-wrapper thead th:first-child {
+    border-top-left-radius: 12px;
+}
+.table-wrapper thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* ===== Footer Button ===== */
+.footer {
+    text-align: center;
+    margin-bottom: 35px; /* lifts button above bottom edge */
+}
+
+.footer a {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer a:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="table-wrapper">
+        <h2 class="mb-4 fw-semibold text-center" style="color: black;">All Employees</h2>
+
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} shadow-sm text-center">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-scroll">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>s.no</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Designation</th>
+                        <th>Role</th>
+                        <th>Salary</th>
+                        <th>Mobile No</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.email }}</td>
+                        <td>{{ emp.designation }}</td>
+                        <td>{{ emp.role }}</td>
+                        <td>{{ emp.salary }}</td>
+                        <td>{{ emp.mobile_no }}</td>
+                        <td>{{ emp.location }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No employees found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer Button -->
+    <div class="footer">
+      {% if request.user.role == "HR" %}
+        <a href="{% url 'HR_dashboard' %}">← Back to HR Dashboard</a>
+      {% elif request.user.is_superuser %}
+        <a href="{% url 'superadmin_dashboard' %}">← Back to Admin Dashboard</a>
+      {% else %}
+        <a href="{% url 'employee_dashboard' %}">← Back to dashboard </a>
+      {% endif %}
+    </div>
+</section>
+{% endblock %}

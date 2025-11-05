@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<style >
+  html, body {
+  height: 100%;
+  margin: 0;
+  background: #afc1db1f;
+  overflow: hidden; /* Prevent full-page scroll */
+}
+
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 50px; /* ✅ Equal gap on all sides */
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 650px; /* ✅ Slightly wider */
+  height: calc(100vh - 200px); /* ✅ Leave gap top & bottom */
+  overflow-y: auto; /* Scroll only inside card */
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  padding: 2rem;
+  padding-bottom: 3rem; /* ✅ Bottom gap inside */
+  box-sizing: border-box;
+}
+
+/* Scrollbar styling */
+.card::-webkit-scrollbar {
+  width: 8px;
+}
+.card::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 8px;
+}
+.card::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Optional – Adjust form elements if needed */
+form label {
+  font-weight: 500;
+  color: #333;
+}
+
+.footer {
+  text-align: center;
+  position: fixed;       /* ✅ keep it visible */
+  bottom: 40px;          /* ✅ move it 40px above the page bottom */
+  left: 0;
+  width: 100%;
+}
+
+
+.back-btn {
+    display: inline-block;
+    background-color: #0d6efd; /* blue button */
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px; /* rounded corners */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <h2 class="fw-bold mb-4 text-center text-dark">Create Employee Profile</h2>
+
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form id="employeeForm" method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+              {{ form.name.label_tag }}
+              {{ form.name }}
+              <div class="form-text text-end"><span id="name-count">0</span>/50</div>
+            </div>
+            <div class="mb-3">
+              {{ form.email.label_tag }}          {# <-- NEW EMAIL FIELD #}
+              {{ form.email }}
+            </div>
+            <div class="mb-3">
+              {{ form.designation.label_tag }}
+              {{ form.designation }}
+            </div>
+            <div class="mb-3">
+              {{ form.salary.label_tag }}
+              {{ form.salary }}
+            </div>
+            <div class="mb-3">
+              {{ form.mobile_no.label_tag }}
+              {{ form.mobile_no }}
+            </div>
+            <div class="mb-3">
+              {{ form.location.label_tag }}
+              {{ form.location }}
+            </div>
+            <div class="mb-3">
+              {{ form.date_of_joining.label_tag }}
+              {{ form.date_of_joining }}
+            </div>
+            <div class="mb-3">
+              {{form.pan_no.label_tag}}
+              {{form.pan_no}}
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+              <i class="bi bi-save me-1"></i> Save Profile
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer Section with Dynamic Back Button -->
+<div class="footer">
+  {% if request.user.role == "HR" %}
+    <a href="{% url 'HR_dashboard' %}" class="back-btn">← Back to HR Dashboard</a>
+  {% elif request.user.is_superuser %}
+    <a href="{% url 'superadmin_dashboard' %}" class="back-btn">← Back to Admin Dashboard</a>
+  {% else %}
+    <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nameInput = document.getElementById("id_name");
+  const counter = document.getElementById("name-count");
+
+  // Character counter
+  if (nameInput) {
+    nameInput.classList.add("form-control");
+    nameInput.addEventListener("input", () => {
+      counter.textContent = nameInput.value.length;
+    });
+  }
+
+  // Apply Bootstrap styling to all inputs
+  document.querySelectorAll("#employeeForm input, #employeeForm select, #employeeForm textarea")
+          .forEach(el => el.classList.add("form-control"));
+
+  // Client-side validation
+  const form = document.getElementById("employeeForm");
+  form.addEventListener("submit", e => {
+    let valid = true;
+    form.querySelectorAll(".form-control").forEach(input => {
+      if (!input.value.trim()) {
+        input.classList.add("is-invalid");
+        valid = false;
+      } else {
+        input.classList.remove("is-invalid");
+      }
+    });
+
+    // Simple email format check
+    const emailField = document.getElementById("id_email");
+    if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) {
+      emailField.classList.add("is-invalid");
+      valid = false;
+      alert("Please enter a valid email address.");
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+});
+</script>
+{% endblock %}

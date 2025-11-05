@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    body,html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+/* Center the login card vertically and horizontally */
+.page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px); /* Adjust for navbar height */
+    background: linear-gradient(135deg, #f0f4f8, #e0f7fa);
+}
+
+/* Login Card Styling */
+.access-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 30px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.access-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Typography */
+.access-card h2 {
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+.access-card p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 15px;
+}
+
+/* Button */
+.btn-access {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Icon */
+.access-icon {
+    font-size: 3rem;
+    color: #198754;
+    margin-bottom: 20px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="access-card">
+        
+        <div class="logo" style=" left: -10px;">
+  <a href="{% url 'home' %}">
+    <img src="{% static 'myapp/images/logoaptsol.png' %}" alt="Aptsol Global Logo" style="height: 50px;">
+  </a>
+</div>
+        <p>Welcome! Please log in to access your account and manage your work efficiently.</p>
+        <a href="{% url 'login' %}" class="btn btn-success btn-access">Proceed to Login</a>
+    </div>
+</div>
+{% endblock %}

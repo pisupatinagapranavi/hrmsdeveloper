@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+body {
+    background: #f2f4f7;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;              /* Full viewport height */
+    margin: 0;
+    overflow: hidden;           /* Prevent page scrolling */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar */
+.slim-sidebar {
+    width: 70px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.slim-sidebar a {
+    color: #495057;
+    margin: 1rem 0;
+    font-size: 1.5rem;
+    transition: all 0.2s;
+}
+
+.slim-sidebar a:hover {
+    color: #0d6efd;
+    transform: scale(1.2);
+}
+
+/* Main content */
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+}
+
+/* Table Card - Centered */
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+    /* Center the card */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    /* Equal gaps on all sides */
+    width: 80%;           /* Adjust width as needed */
+    max-width: 1000px;    /* Prevent it from being too wide */
+    max-height: 70vh;     /* Keep some space at top and bottom */
+    overflow: hidden;     /* Hide overflow outside the card */
+}
+
+/* Scrolling container */
+.table-scroll-container {
+    max-height: 400px; /* you can adjust */
+    overflow-y: auto; /* enables vertical scroll */
+    overflow-x: auto; /* enables horizontal scroll if needed */
+    display: block;
+}
+
+/* Table Styles */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #0d6efd;
+    color: white;
+    z-index: 5;
+}
+
+.table tbody tr:hover {
+    background-color: #e9f5ff;
+    transition: background-color 0.2s;
+}
+
+/* Status badges */
+.status-pending {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.status-approved {
+    background-color: #198754;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.status-rejected {
+    background-color: #dc3545;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* Action icons */
+.action-icons i {
+    margin: 0 0.3rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.action-icons i:hover {
+    transform: scale(1.2);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.back-btn {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+/* Footer at bottom */
+.footer {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+/* Footer button style */
+.footer a {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect */
+.footer a:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex">
+    <!-- Sidebar -->
+    {% comment %}
+    <div class="slim-sidebar">
+        <a href="#"><i class="bi bi-house-door-fill"></i></a>
+        <a href="#"><i class="bi bi-file-earmark-plus-fill"></i></a>
+        <a href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i></a>
+    </div>
+    {% endcomment %}
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="table-card">
+            <h4 class="mb-4">Employee Requests</h4>
+
+            <!-- ✅ Table Scroll Area -->
+            <div class="table-scroll-container">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Requirement</th>
+                            <th>Date</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ req.user.username }}</td>
+                            <td>{{ req.requirement }}</td>
+                            <td>{{ req.date }}</td>
+                            <td>{{ req.email }}</td>
+                            <td>{{ req.phone }}</td>
+                            <td>
+                                {% if req.status == "Pending" %}
+                                    <span class="status-pending">Pending</span>
+                                {% elif req.status == "Approved" %}
+                                    <span class="status-approved">Approved</span>
+                                {% else %}
+                                    <span class="status-rejected">Rejected</span>
+                                {% endif %}
+                            </td>
+                            <td class="action-icons">
+                                {% if req.status == "Pending" %}
+                                    <a href="{% url 'approve_request' req.id %}" class="text-success">
+                                        <i class="fa-solid fa-square-check"></i>
+                                    </a>
+                                    <a href="{% url 'reject_request' req.id %}" class="text-danger">
+                                        <i class="fa-solid fa-square-xmark"></i>
+                                    </a>
+                                {% else %}
+                                    {{ req.status }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No requests found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            {% if request.user.role == "HR" %}
+                <a href="{% url 'HR_dashboard' %}" class="back-btn">← Back to HR Dashboard</a>
+            {% elif request.user.is_superuser %}
+                <a href="{% url 'superadmin_dashboard' %}" class="back-btn">← Back to Admin Dashboard</a>
+            {% else %}
+                <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+const tooltipList = [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+</script>
+{% endblock %}

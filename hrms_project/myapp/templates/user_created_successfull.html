@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 480px; width:100%;">
+    <div class="text-center mb-4">
+      <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+      <h2 class="fw-bold text-success">Credentials Generated</h2>
+      <p class="text-muted">The employee’s login details have been created successfully.</p>
+    </div>
+
+    <hr>
+    <div class="text-center mt-4">
+       <!-- Role-based Dashboard Icon -->
+          {% if request.user.is_authenticated %}
+            {% if request.user.is_superuser %}
+              <a href="{% url 'superadmin_dashboard' %}" class="text-white me-3 dashboard-icon" title="Dashboard">
+              Back</a>
+            {% elif request.user.role == 'HR' %}
+              <a href="{% url 'HR_dashboard' %}" class="text-white me-3 dashboard-icon" title="Dashboard"> 
+             Back </a>
+            {% else %}
+              <a href="{% url 'employee_dashboard' %}" class="text-white me-3 dashboard-icon" title="Dashboard">
+               Back</a>
+            {% endif %}
+          {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Payslip - {{ payslip.employee.username }}</h3>
+            <small>Month: {{ payslip.month|date:"F Y" }}</small>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Period:</strong> {{ payslip.period_start|date:"d M Y" }} - {{ payslip.period_end|date:"d M Y" }}</p>
+                    <p><strong>Generated On:</strong> {{ payslip.generated_on|date:"d M Y H:i" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Employee:</strong> {{ payslip.employee.get_full_name }}</p>
+                    <p><strong>Email:</strong> {{ payslip.employee.email }}</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Earnings -->
+                <div class="col-md-6">
+                    <h5 class="text-success">Earnings</h5>
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Component</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in earnings %}
+                            <tr>
+                                <td>{{ item.name }}</td>
+                                <td class="text-end">₹ {{ item.amount|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-secondary">
+                                <th>Total Earnings</th>
+                                <th class="text-end">₹ {{ total_earnings|floatformat:2 }}</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Deductions -->
+                <div class="col-md-6">
+                    <h5 class="text-danger">Deductions</h5>
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Component</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in deductions %}
+                            <tr>
+                                <td>{{ item.name }}</td>
+                                <td class="text-end">₹ {{ item.amount|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-secondary">
+                                <th>Total Deductions</th>
+                                <th class="text-end">₹ {{ total_deductions|floatformat:2 }}</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-12 text-end">
+                    <h4>Net Pay: <span class="text-primary">₹ {{ net_pay|floatformat:2 }}</span></h4>
+                    <small>In Words: {{ net_pay_words }}</small>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-muted text-center">
+            Thank you for your contributions!
+        </div>
+    </div>
+</div>
+{% endblock %}
+  
+
+
+
+
